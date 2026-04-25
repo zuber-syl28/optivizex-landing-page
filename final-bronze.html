@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OptivizeX — Operational Systems for SMEs</title>
+  <meta
+    name="description"
+    content="OptivizeX helps SMEs simplify operations with workflow design, automation, reporting clarity, and AI-assisted support."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #050608;
+      --bg-2: #0b0d11;
+      --panel: rgba(16, 18, 24, 0.94);
+      --panel-2: rgba(22, 25, 32, 0.98);
+      --line: rgba(255, 255, 255, 0.08);
+      --line-2: rgba(255, 255, 255, 0.14);
+      --text: #f4efe6;
+      --text-soft: rgba(244, 239, 230, 0.74);
+      --text-muted: rgba(244, 239, 230, 0.5);
+      --gold: #c7a56a;
+      --gold-2: #e2cfaa;
+      --bronze: #8f7853;
+      --shadow-lg: 0 22px 56px rgba(0, 0, 0, 0.34);
+      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.22);
+      --radius-xl: 34px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --container: 1180px;
+      --transition: 320ms ease;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      color: var(--text);
+      background: #050608;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(92%, var(--container));
+      margin: 0 auto;
+    }
+
+    .bg-base {
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(180deg, #0a0b0f 0%, #050608 44%, #030406 100%);
+      z-index: -4;
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 44px 44px;
+      opacity: 0.16;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.45), transparent 84%);
+      z-index: -3;
+    }
+
+    .bg-noise {
+      position: fixed;
+      inset: 0;
+      opacity: 0.03;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.75) 0.7px, transparent 1px),
+        radial-gradient(circle at 75% 65%, rgba(255,255,255,0.5) 0.7px, transparent 1px);
+      background-size: 20px 20px, 28px 28px;
+      mix-blend-mode: soft-light;
+      z-index: -2;
+    }
+
+    .bg-glow {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(60px);
+      pointer-events: none;
+      z-index: -1;
+      animation: glowFloat 12s ease-in-out infinite alternate;
+    }
+
+    .glow-left {
+      width: 360px;
+      height: 360px;
+      left: -80px;
+      top: -40px;
+      background: radial-gradient(circle, rgba(199, 165, 106, 0.16), transparent 68%);
+    }
+
+    .glow-right {
+      width: 300px;
+      height: 300px;
+      right: -60px;
+      top: 22%;
+      background: radial-gradient(circle, rgba(226, 207, 170, 0.10), transparent 70%);
+      animation-delay: 1s;
+    }
+
+    @keyframes glowFloat {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(20px, -18px, 0) scale(1.06); }
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding: 18px 0 0;
+      backdrop-filter: saturate(110%);
+    }
+
+    .nav-shell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 18px;
+      border-radius: 999px;
+      background: rgba(14, 16, 22, 0.78);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .brand {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: #fff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-soft);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        border-color var(--transition),
+        background var(--transition);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: #111;
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      box-shadow: 0 12px 30px rgba(199, 165, 106, 0.18);
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      border: 1px solid var(--line-2);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .hero-section {
+      padding: 112px 0 94px;
+    }
+
+   .hero-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 70px;
+  align-items: center;
+}
+
+    .eyebrow {
+      display: inline-flex;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(244, 239, 230, 0.82);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      margin-bottom: 20px;
+    }
+
+    .hero-copy h1,
+    .section-heading h2,
+    .cta-panel h2 {
+      margin: 0;
+      font-family: "Instrument Serif", serif;
+      font-weight: 400;
+      line-height: 0.94;
+      letter-spacing: -0.05em;
+    }
+
+    .hero-copy h1 {
+  font-size: clamp(3.45rem, 7.2vw, 6.45rem);
+  max-width: 12.4ch;
+  line-height: 0.96;
+  letter-spacing: -0.028em;
+}
+ .hero-copy h1 span,
+.metric {
+  display: block;
+  background: linear-gradient(135deg, #f7edd8 0%, #d7bb88 55%, #f2e4c3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-copy h1 span {
+  margin-top: 0.06em;
+}
+
+   .hero-text,
+.section-heading p,
+.info-card p,
+.feature-card p,
+.process-card p,
+.metric-card p,
+.footer-brand p,
+.cta-panel p,
+.system-card p {
+  color: var(--text-soft);
+  line-height: 1.82;
+  font-size: 1.02rem;
+}
+
+   .hero-text {
+  margin-top: 28px;
+  max-width: 640px;
+  font-size: 1.08rem;
+  line-height: 1.9;
+}
+
+    .hero-actions,
+.cta-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 34px;
+}
+
+    .hero-points {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .hero-points span {
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .hero-stage {
+  position: relative;
+  min-height: 620px;
+  transform: translateX(20px);
+}
+
+    .hero-frame {
+      position: absolute;
+      inset: 8% 8% 8% 8%;
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 30px;
+      opacity: 0.45;
+    }
+
+    .stage-line {
+      position: absolute;
+      opacity: 0.22;
+    }
+
+    .stage-line-x {
+      top: 52%;
+      left: 10%;
+      width: 80%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+    }
+
+    .stage-line-y {
+      top: 10%;
+      left: 48%;
+      width: 1px;
+      height: 80%;
+      background: linear-gradient(180deg, transparent, rgba(255,255,255,0.18), transparent);
+    }
+
+    .system-card {
+  position: absolute;
+  padding: 24px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(20, 24, 34, 0.96), rgba(11, 14, 22, 0.99));
+  border: 1px solid rgba(255,255,255,0.09);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.40),
+    inset 0 1px 0 rgba(255,255,255,0.05);
+  animation: float 6s ease-in-out infinite;
+  transition:
+    transform 320ms ease,
+    border-color 320ms ease,
+    box-shadow 320ms ease,
+    background 320ms ease;
+  overflow: hidden;
+}
+
+.system-card::after {
+  content: "";
+  position: absolute;
+  top: -120%;
+  left: -30%;
+  width: 42%;
+  height: 320%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,0.10),
+    transparent
+  );
+  transform: skewX(-22deg);
+  opacity: 0;
+  transition: transform 700ms ease, opacity 300ms ease;
+}
+
+   .system-card:hover,
+.trust-card:hover,
+.info-card:hover,
+.feature-card:hover,
+.process-card:hover,
+.metric-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(199, 165, 106, 0.30);
+  box-shadow:
+    0 20px 42px rgba(0,0,0,0.30),
+    inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+.process-card:nth-child(2) {
+  transform: translateY(12px);
+}
+
+.process-card:nth-child(4) {
+  transform: translateY(20px);
+}
+  transform: translateY(-8px);
+  border-color: rgba(199, 165, 106, 0.30);
+  box-shadow:
+    0 20px 42px rgba(0,0,0,0.30),
+    inset 0 1px 0 rgba(255,255,255,0.04);
+
+
+    .system-card small,
+    .kicker,
+    .split-label {
+      display: block;
+      margin-bottom: 12px;
+      color: #d8bf90;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.10em;
+    }
+
+    .system-card h3,
+    .system-card h4,
+    .info-card h3,
+    .feature-card h3,
+    .process-card h3,
+    .metric-card h3,
+    .footer-col h4 {
+      margin: 0 0 10px;
+      letter-spacing: -0.03em;
+    }
+
+    .system-main {
+      top: 10px;
+      left: 0;
+      width: 60%;
+      min-height: 200px;
+    }
+
+    .system-a {
+      top: 140px;
+      right: 0;
+      width: 42%;
+      animation-delay: 1s;
+    }
+
+    .system-b {
+      left: 8%;
+      bottom: 110px;
+      width: 40%;
+      animation-delay: 2s;
+    }
+
+    .system-c {
+      right: 4%;
+      bottom: 24px;
+      width: 48%;
+      animation-delay: 3s;
+    }
+
+   .system-main h3 {
+  font-size: 1.56rem;
+  line-height: 1.18;
+  max-width: 14ch;
+}
+
+.system-a h4,
+.system-b h4,
+.system-c h4 {
+  font-size: 1.18rem;
+  line-height: 1.28;
+  margin-bottom: 0;
+}
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+      100% { transform: translateY(0); }
+    }
+
+    .trust-strip,
+    .section {
+      padding: 106px 0;
+    }
+
+    .trust-strip {
+      padding-top: 14px;
+      padding-bottom: 24px;
+    }
+
+    .section-heading {
+      margin-bottom: 38px;
+      max-width: 760px;
+    }
+
+    .section-heading.narrow {
+      max-width: 660px;
+    }
+
+   .section-heading h2 {
+  font-size: clamp(2.7rem, 5vw, 4.7rem);
+  max-width: 12.5ch;
+  margin-bottom: 22px;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+.section-heading h2 span {
+  display: block;
+  margin-top: 0.08em;
+}
+    .trust-grid,
+    .feature-grid,
+    .metrics-grid,
+    .footer-grid {
+      display: grid;
+      gap: 22px;
+    }
+
+    .trust-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .trust-card,
+.info-card,
+.feature-card,
+.process-card,
+.metric-card {
+  padding: 34px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(20, 23, 34, 0.98), rgba(10, 12, 20, 1));
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow:
+    0 20px 42px rgba(0,0,0,0.28),
+    inset 0 1px 0 rgba(255,255,255,0.04);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.metric-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top left, rgba(199,165,106,0.12), transparent 60%);
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.metric-card:hover::after {
+  opacity: 1;
+}
+.cta-panel,
+.footer-shell {
+  padding: 30px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(19, 22, 33, 0.98), rgba(10, 12, 20, 1));
+  border: 1px solid rgba(255,255,255,0.075);
+  box-shadow:
+    0 16px 38px rgba(0,0,0,0.26),
+    inset 0 1px 0 rgba(255,255,255,0.03);
+  transition: var(--transition);
+}
+
+    .trust-card {
+      min-height: 96px;
+      display: flex;
+      align-items: center;
+      font-size: 0.98rem;
+    }
+
+    .split-panel {
+      display: grid;
+      grid-template-columns: 1fr 120px 1fr;
+      gap: 22px;
+    }
+
+    .split-side {
+      display: grid;
+      gap: 18px;
+    }
+
+    .split-middle {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .split-line {
+      position: absolute;
+      inset: 0;
+      width: 2px;
+      margin-inline: auto;
+      background: linear-gradient(180deg, transparent, rgba(199,165,106,0.22), rgba(226,207,170,0.34), transparent);
+    }
+
+    .split-badge {
+      position: relative;
+      z-index: 1;
+      width: 98px;
+      height: 98px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      color: #111;
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      box-shadow: 0 12px 28px rgba(199, 165, 106, 0.18);
+    }
+
+    .info-card-strong {
+      border-color: rgba(199, 165, 106, 0.18);
+    }
+
+    .services-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 22px;
+    }
+
+    .feature-large {
+      min-height: 100%;
+    }
+
+    .feature-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .icon-chip {
+      width: 52px;
+      height: 52px;
+      margin-bottom: 18px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(199, 165, 106, 0.20), rgba(226, 207, 170, 0.10));
+      border: 1px solid rgba(226, 207, 170, 0.16);
+      animation: pulse 5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.05); opacity: 0.9; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 22px 0 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .feature-list li {
+      position: relative;
+      padding-left: 18px;
+      color: var(--text-soft);
+    }
+
+    .feature-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.72em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+    }
+
+   .process-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.process-track::before {
+  content: "";
+  position: absolute;
+  top: 26px;
+  left: 6%;
+  width: 88%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(199,165,106,0.4), transparent);
+  opacity: 0.6;
+}
+
+    .step-badge {
+  width: 56px;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #121212;
+  background: linear-gradient(135deg, var(--gold), var(--gold-2));
+  box-shadow: 0 12px 26px rgba(199,165,106,0.22);
+  position: relative;
+  z-index: 2;
+}
+
+   .metrics-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 28px;
+}
+
+  .metric {
+  font-size: clamp(2.15rem, 3.6vw, 3.2rem);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  margin-bottom: 14px;
+}
+
+    .cta-panel {
+  text-align: center;
+  padding: 68px 58px;
+}
+
+.cta-panel h2 {
+  font-size: clamp(3rem, 5vw, 5.1rem);
+  max-width: 9.5ch;
+  margin: 0 auto 20px;
+  line-height: 0.95;
+}
+
+.cta-panel p {
+  max-width: 760px;
+  margin: 0 auto 30px;
+  font-size: 1.04rem;
+}
+
+    .site-footer {
+      padding: 0 0 40px;
+    }
+
+    .footer-shell {
+  padding: 42px 36px;
+}
+
+    .footer-grid {
+  grid-template-columns: 1.25fr 0.9fr 0.9fr 0.9fr;
+  align-items: start;
+  gap: 28px;
+}
+
+    .footer-brand p {
+      max-width: 32ch;
+    }
+
+    .footer-col {
+      display: grid;
+      gap: 10px;
+    }
+
+    .footer-col h4 {
+      color: #fff;
+    }
+
+    .footer-col a,
+    .footer-col span {
+      color: var(--text-soft);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .services-layout,
+      .footer-grid,
+      .split-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .trust-grid,
+      .metrics-grid,
+      .process-track,
+      .feature-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .nav-shell {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .split-middle {
+        min-height: 100px;
+      }
+
+      .split-line {
+        width: auto;
+        height: 2px;
+        inset: 50% 10% auto;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .trust-grid,
+      .metrics-grid,
+      .process-track,
+      .feature-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-copy h1 {
+  font-size: clamp(3rem, 12vw, 4.6rem);
+  max-width: 11.5ch;
+  line-height: 0.98;
+  letter-spacing: -0.022em;
+}
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .hero-stage {
+        min-height: auto;
+        display: grid;
+        gap: 16px;
+      }
+
+      .system-card {
+        position: relative;
+        inset: auto !important;
+        width: 100% !important;
+        left: auto !important;
+        right: auto !important;
+        top: auto !important;
+        bottom: auto !important;
+        animation: none;
+      }
+
+      .bg-glow,
+      .stage-line,
+      .hero-frame {
+        display: none;
+      }
+
+      .cta-panel {
+        padding: 36px 22px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .hero-actions,
+      .cta-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+    .hero-copy h1 {
+  letter-spacing: -0.03em;
+}
+.hero-copy h1 {
+  line-height: 0.95;
+}
+.hero-copy h1 {
+  max-width: 11.5ch;
+}
+  </style>
+</head>
+<body>
+  <div class="bg-base"></div>
+  <div class="bg-grid"></div>
+  <div class="bg-noise"></div>
+  <div class="bg-glow glow-left"></div>
+  <div class="bg-glow glow-right"></div>
+
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a href="#" class="brand">OptivizeX</a>
+
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#model">Approach</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a href="#contact" class="btn btn-primary">Book a Consultation</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Operational systems for modern SMEs</p>
+
+          <h1>
+  Simplify your operations
+  <span>without adding complexity</span>
+</h1>
+
+          </h1>
+
+          <p class="hero-text">
+  OptivizeX helps SMEs reduce manual admin, improve workflow clarity,
+  and build practical automation systems that are easy for teams to use.
+</p
+
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Book a Consultation</a>
+            <a href="#services" class="btn btn-secondary">Explore Services</a>
+          </div>
+
+          <div class="hero-points">
+            <span>SME Focused</span>
+            <span>No internal IT team required</span>
+            <span>Low-friction delivery</span>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <div class="hero-frame"></div>
+
+          <article class="system-card system-main">
+            <small>Workflow Design</small>
+            <h3>Restructure manual processes into a cleaner operational model</h3>
+            <p>Map friction, reduce repeated effort, and improve how teams execute every day.</p>
+          </article>
+
+          <article class="system-card system-a">
+            <small>CRM</small>
+            <h4>Lead handling and follow-up logic</h4>
+          </article>
+
+          <article class="system-card system-b">
+            <small>Reporting</small>
+            <h4>Visibility for owners and teams</h4>
+          </article>
+
+          <article class="system-card system-c">
+            <small>AI Support</small>
+            <h4>Practical support layers</h4>
+          </article>
+
+          <div class="stage-line stage-line-x"></div>
+          <div class="stage-line stage-line-y"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div class="container trust-grid">
+        <div class="trust-card">Practical automation for real businesses</div>
+        <div class="trust-card">Business-first systems thinking</div>
+        <div class="trust-card">Low-disruption implementation</div>
+        <div class="trust-card">Designed for measurable outcomes</div>
+      </div>
+    </section>
+
+    <section class="section" id="model">
+      <div class="container">
+        <div class="section-heading narrow">
+          <p class="eyebrow">From friction to flow</p>
+          <h2>Better operations begin by fixing what slows teams down</h2>
+          <p>
+            We turn scattered workflows into structured systems that improve
+            clarity, reduce admin pressure, and support better execution.
+          </p>
+        </div>
+
+        <div class="split-panel">
+          <div class="split-side">
+            <p class="split-label">Before</p>
+
+            <article class="info-card">
+              <h3>Manual follow-ups</h3>
+              <p>Important actions depend on memory, inboxes, and inconsistent habits.</p>
+            </article>
+
+            <article class="info-card">
+              <h3>Disconnected tools</h3>
+              <p>Information lives across separate documents, chats, and systems.</p>
+            </article>
+
+            <article class="info-card">
+              <h3>Slow visibility</h3>
+              <p>Leaders wait too long to understand what is really happening.</p>
+            </article>
+          </div>
+
+          <div class="split-middle">
+            <div class="split-line"></div>
+            <div class="split-badge">Transform</div>
+          </div>
+
+          <div class="split-side">
+            <p class="split-label">After</p>
+
+            <article class="info-card info-card-strong">
+              <h3>Structured workflows</h3>
+              <p>Processes are mapped, simplified, and easier for teams to follow.</p>
+            </article>
+
+            <article class="info-card info-card-strong">
+              <h3>Connected systems</h3>
+              <p>CRM, automation, and reporting work together with less friction.</p>
+            </article>
+
+            <article class="info-card info-card-strong">
+              <h3>Operational clarity</h3>
+              <p>Decision-makers gain cleaner visibility across essential activity.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Services</p>
+          <h2>Practical systems for real operations</h2>
+          <p>
+            We design operational structure, not just tools. Every system is built
+            to feel usable, scalable, and clear for teams on the ground.
+          </p>
+        </div>
+
+        <div class="services-layout">
+          <article class="feature-card feature-large">
+            <div class="icon-chip"></div>
+            <p class="kicker">Core Service</p>
+            <h3>Operational Workflow Design</h3>
+            <p>
+  We review how work currently gets done, remove unnecessary steps,
+  and design a clearer workflow your team can follow.
+</p>
+
+            <ul class="feature-list">
+  <li>Map current workflows</li>
+  <li>Reduce repeated manual tasks</li>
+  <li>Improve handoffs between teams</li>
+  <li>Build systems that can scale</li>
+</ul>
+          </article>
+
+          <div class="feature-grid">
+            <article class="feature-card">
+              <div class="icon-chip"></div>
+              <h3>CRM Systems</h3>
+              <p>Improve lead handling, follow-up logic, and customer visibility.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="icon-chip"></div>
+              <h3>Automation</h3>
+              <p>Reduce repeated manual effort across core operational tasks.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="icon-chip"></div>
+              <h3>Reporting</h3>
+              <p>Build clean reporting layers for owners, managers, and teams.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="icon-chip"></div>
+              <h3>AI Support</h3>
+              <p>Introduce useful AI support without making operations harder to run.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-heading narrow">
+          <p class="eyebrow">Process</p>
+          <h2>A clear path from discovery to delivery</h2>
+        </div>
+
+        <div class="process-track">
+         <article class="process-card">
+  <span class="step-badge">01</span>
+  <h3>Diagnose</h3>
+  <p>We identify where time, clarity, and consistency are being lost.</p>
+</article>
+
+<article class="process-card">
+  <span class="step-badge">02</span>
+  <h3>Structure</h3>
+  <p>We redesign the workflow so responsibilities and next steps are clear.</p>
+</article>
+
+<article class="process-card">
+  <span class="step-badge">03</span>
+  <h3>Implement</h3>
+  <p>We build practical automation, reporting, and support layers.</p>
+</article>
+
+<article class="process-card">
+  <span class="step-badge">04</span>
+  <h3>Improve</h3>
+  <p>We review what is working and adjust the system as the business grows.</p>
+</article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading narrow">
+          <p class="eyebrow">Outcomes</p>
+          <h2>Better systems. Stronger business rhythm.</h2>
+        </div>
+
+        <div class="metrics-grid">
+          <article class="metric-card">
+  <div class="metric">Less</div>
+  <h3>Manual admin</h3>
+  <p>Reduce repeated work across common day-to-day operations.</p>
+</article>
+
+<article class="metric-card">
+  <div class="metric">Clearer</div>
+  <h3>Operational visibility</h3>
+  <p>Give owners and managers a better view of what is happening.</p>
+</article>
+
+<article class="metric-card">
+  <div class="metric">Faster</div>
+  <h3>Team follow-through</h3>
+  <p>Make responsibilities, next steps, and handoffs easier to manage.</p>
+</article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="cta-panel">
+          <p class="eyebrow">Start the conversation</p>
+          <h2>Let’s simplify your operations</h2>
+          <p>
+  Start with a practical review of your current workflows and see where automation
+  can reduce friction without adding complexity.
+</p>
+
+          <div class="cta-actions">
+            <a href="#" class="btn btn-primary">Request a Workflow Review</a>
+            <a href="#services" class="btn btn-secondary">Explore Services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-shell">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand">OptivizeX</div>
+          <p>
+            AI systems and automation design for SMEs that need clarity,
+            consistency, and lower operational friction.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <a href="#services">Workflow Design</a>
+          <a href="#services">CRM Systems</a>
+          <a href="#services">Automation</a>
+          <a href="#services">Reporting</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#model">Approach</a>
+          <a href="#process">Process</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Focus</h4>
+          <span>SME-first delivery</span>
+          <span>Low-disruption systems</span>
+          <span>Clear implementation logic</span>
+          <span>Measured outcomes</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 OptivizeX</p>
+        <p>Built for clarity, efficiency, and growth.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
